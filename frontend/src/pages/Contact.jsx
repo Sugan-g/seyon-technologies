@@ -97,10 +97,10 @@ export default function Contact() {
         <meta name="robots" content="index, follow" />
 
         <link
-          rel="canonical"
+          rel="canonical" 
           href="https://seyontechnologies.com/contact"
         />
-      </Helmet>
+      </Helmet> 
 
       <section className="contact page-section">
         <p className="section-eyebrow">Get In Touch</p>
