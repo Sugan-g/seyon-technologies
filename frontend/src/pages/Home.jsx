@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import HeroCarousel from '../components/HeroCarousel.jsx';
@@ -9,48 +10,102 @@ import { ServiceIcon, ArrowRightIcon } from '../components/Icons.jsx';
 import services from '../data/services.js';
 
 export default function Home() {
+  const description =
+    'Seyon Technologies provides web development, custom software, AI engineering, business automation, cybersecurity, SEO and technology solutions for businesses.';
+
   return (
     <>
       <Helmet>
-        <title>Seyon Technologies | Software, AI & Cybersecurity Solutions</title>
+        {/* Primary SEO Metadata */}
+        <title>
+          Seyon Technologies | Software Development, AI & Cybersecurity
+        </title>
 
         <meta
           name="description"
-          content="Seyon Technologies delivers secure software development, AI engineering, automation, web and API solutions, and cybersecurity services for modern businesses."
+          content={description}
         />
 
         <meta name="robots" content="index, follow" />
 
         <link
           rel="canonical"
-           href="https://seyontechnologies.com/"
+          href="https://seyontechnologies.com/"
+        />
+
+        {/* Open Graph Metadata */}
+        <meta
+          property="og:type"
+          content="website"
+        />
+
+        <meta
+          property="og:title"
+          content="Seyon Technologies | Software, AI & Cybersecurity Solutions"
+        />
+
+        <meta
+          property="og:description"
+          content={description}
+        />
+
+        <meta
+          property="og:url"
+          content="https://seyontechnologies.com/"
+        />
+
+        <meta
+          property="og:site_name"
+          content="Seyon Technologies"
+        />
+
+        <meta
+          property="og:image"
+          content="https://seyontechnologies.com/logo.png"
         />
 
         {/* Organization Schema */}
         <script type="application/ld+json">
           {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Seyon Technologies",
-            "url": "https://seyontechnologies.com/",
-            "logo": "https://seyontechnologies.com/logo.png",
-            "description": "Seyon Technologies delivers secure software development, AI engineering, automation, web and API solutions, and cybersecurity services for modern businesses."
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Seyon Technologies',
+            url: 'https://seyontechnologies.com/',
+            logo: 'https://seyontechnologies.com/logo.png',
+            description,
+            knowsAbout: [
+              'Web Development',
+              'Software Development',
+              'Custom Web Applications',
+              'API Development',
+              'Artificial Intelligence',
+              'AI Engineering',
+              'Business Automation',
+              'Cybersecurity',
+              'Security Operations Center',
+              'Vulnerability Assessment and Penetration Testing',
+              'Governance Risk and Compliance',
+              'SEO'
+            ]
           })}
         </script>
 
         {/* WebSite Schema */}
         <script type="application/ld+json">
           {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": "Seyon Technologies",
-            "url": "https://seyontechnologies.com/"
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'Seyon Technologies',
+            url: 'https://seyontechnologies.com/',
+            description
           })}
         </script>
       </Helmet>
 
+      {/* Existing Banner */}
       <BannerSlider />
 
+      {/* Existing Hero Section */}
       <section className="hero">
         <div className="hero__grid">
           <HeroCarousel />
@@ -58,13 +113,30 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Existing Core Values */}
       <CoreValues />
 
-      <section className="capabilities" aria-labelledby="capabilities-heading">
+      {/* Services and Capabilities */}
+      <section
+        className="capabilities"
+        aria-labelledby="capabilities-heading"
+      >
         <p className="section-eyebrow">What We Do</p>
-        <h2 id="capabilities-heading" className="section-heading">
-          Six capabilities, one connected approach.
+
+        <h2
+          id="capabilities-heading"
+          className="section-heading"
+        >
+          Software Development, AI, Cybersecurity
+          & Digital Solutions
         </h2>
+
+        <p>
+          Seyon Technologies delivers web development, custom
+          software engineering, AI integration, business automation,
+          cybersecurity and digital optimization services to help
+          businesses build, grow and secure their digital operations.
+        </p>
 
         <div className="capabilities__grid">
           {services.map((service) => (
@@ -72,12 +144,14 @@ export default function Home() {
               to={`/services#${service.slug}`}
               className="capability-card"
               key={service.slug}
+              aria-label={`Explore ${service.name} services`}
             >
               <span className="icon-badge" aria-hidden="true">
                 <ServiceIcon iconKey={service.icon} />
               </span>
 
               <h3>{service.name}</h3>
+
               <p>{service.summary}</p>
 
               <span className="capability-card__link">
@@ -99,13 +173,21 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Existing Build Grow Secure Section */}
       <BuildGrowSecure />
 
-      <section className="engagement" aria-labelledby="engagement-heading">
+      {/* Existing Engagement Section */}
+      <section
+        className="engagement"
+        aria-labelledby="engagement-heading"
+      >
         <p className="section-eyebrow">How We Work</p>
 
-        <h2 id="engagement-heading" className="section-heading">
-          Two ways to work with us.
+        <h2
+          id="engagement-heading"
+          className="section-heading"
+        >
+          Technology Engineering & Ongoing Business Partnership
         </h2>
 
         <div className="engagement__grid">
@@ -113,8 +195,10 @@ export default function Home() {
             <h3>Project-Based Engineering</h3>
 
             <p>
-              A defined scope, timeline, and budget — ideal for a new
-              products, migrations, integrations, or launches.
+              A defined scope, timeline and budget — ideal for
+              web development, custom software applications,
+              AI integration, API development, system migrations,
+              cybersecurity projects and digital product launches.
             </p>
           </div>
 
@@ -122,9 +206,10 @@ export default function Home() {
             <h3>Ongoing Engineering Partnership</h3>
 
             <p>
-              Continuous support across software development, AI
-              integration, automation, infrastructure, and cybersecurity
-              as your business evolves.
+              Continuous support across software development,
+              AI integration, business automation, infrastructure,
+              cybersecurity, security improvements and technology
+              consulting as your business evolves.
             </p>
           </div>
         </div>
