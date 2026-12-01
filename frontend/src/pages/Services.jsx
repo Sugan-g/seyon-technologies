@@ -20,7 +20,7 @@ export default function Services() {
           rel="canonical"
           href="https://seyontechnologies.com/services"
         />
-      </Helmet>
+      </Helmet> 
 
       <section className="services page-section">
         <div className="media-block">
